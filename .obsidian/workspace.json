@@ -15,9 +15,9 @@
               "state": {
                 "file": "Architecture and Modules.canvas",
                 "viewState": {
-                  "x": 442.6344254652242,
-                  "y": 19.05084112664531,
-                  "zoom": -0.6666666666666667
+                  "x": 89.72561289974033,
+                  "y": -43.1692817101155,
+                  "zoom": -1
                 }
               },
               "icon": "lucide-layout-dashboard",
@@ -193,10 +193,22 @@
   },
   "active": "5fa0e53fff8a395a",
   "lastOpenFiles": [
-    "lm-studio-stream-test.js",
-    "lm-studio-stream-test.html",
-    "postman/LM Studio API.postman_collection.json",
-    "postman",
+    "postman/collections/LM Studio API.postman_collection.json",
+    "postman/collections",
+    "throwaway/initial-llm-integration-test/lm-studio-stream-test.js",
+    "throwaway/initial-llm-integration-test/lm-studio-stream-test.html",
+    "throwaway/initial-llm-integration-test",
+    "throwaway/lm-studio-stream-test.js",
+    "throwaway/lm-studio-stream-test.html",
+    "throwaway",
+    "docs/lessons-to-use.md",
+    "docs/inspiration/04-engineering.md",
+    "docs/inspiration/03-functionality.md",
+    "docs/inspiration/02-vision.md",
+    "docs/inspiration/01-philosophy.md",
+    "docs/inspiration",
+    "code",
+    "New folder",
     "Architecture and Modules.canvas"
   ]
 }
