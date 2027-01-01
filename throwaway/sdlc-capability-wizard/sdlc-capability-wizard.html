@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDLC Capability Wizard</title>
+  <style>
+    :root { color-scheme: dark; --bg: #1f2020; --surface: #151617; --border: #303234; --text: #e7e7e7; --muted: #96999b; --accent: #7779ff; }
+    * { box-sizing: border-box; }
+    body { max-width: 850px; margin: 2rem auto; padding: 0 1rem; font: 16px system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .steps { display: flex; gap: .5rem; margin: 1.5rem 0; color: var(--muted); }
+    .step { padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 999px; }
+    .step.active { color: #fff; border-color: var(--accent); background: #31336b; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+    .capability { display: grid; grid-template-columns: auto 1fr; gap: .25rem .75rem; padding: .85rem 0; border-bottom: 1px solid var(--border); }
+    .capability:last-child { border-bottom: 0; }
+    .capability input { margin-top: .25rem; }
+    .description, .hint { color: var(--muted); font-size: .9rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    select, input, button { margin-top: .4rem; padding: .7rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+    select, input { width: 100%; }
+    button { cursor: pointer; background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.secondary { background: transparent; border-color: var(--border); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .actions { display: flex; justify-content: space-between; margin-top: 1rem; }
+    .actions-right { display: flex; gap: .5rem; }
+    pre { overflow: auto; padding: 1rem; background: #0d0e0f; border: 1px solid var(--border); border-radius: 5px; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h1>SDLC capability wizard</h1>
+  <p class="hint">Throwaway UX experiment: configure the capability first, then bind a concrete tool.</p>
+
+  <div class="steps" aria-label="Wizard progress">
+    <span class="step active" data-step-label="1">1. Capabilities</span>
+    <span class="step" data-step-label="2">2. Policies</span>
+    <span class="step" data-step-label="3">3. Review</span>
+  </div>
+
+  <section class="panel" data-step="1">
+    <h2>What does this project need?</h2>
+    <p class="hint">Select SDLC roles, not products. Providers are chosen later.</p>
+    <label class="capability"><input type="checkbox" value="requirements"> <span><strong>Requirements and planning</strong><br><span class="description">Capture goals, requirements, and plans.</span></span></label>
+    <label class="capability"><input type="checkbox" value="documentation" checked> <span><strong>Documentation management</strong><br><span class="description">Read, create, update, and search project documentation.</span></span></label>
+    <label class="capability"><input type="checkbox" value="source-control"> <span><strong>Source code storage</strong><br><span class="description">Inspect and change the project source repository.</span></span></label>
+    <label class="capability"><input type="checkbox" value="work-tracking"> <span><strong>Issue and work tracking</strong><br><span class="description">Manage work items, defects, and progress.</span></span></label>
+    <label class="capability"><input type="checkbox" value="ci"> <span><strong>CI/CD and deployment</strong><br><span class="description">Run verification and manage delivery workflows.</span></span></label>
+    <label class="capability"><input type="checkbox" value="observability"> <span><strong>Observability</strong><br><span class="description">Inspect logs, metrics, traces, and runtime evidence.</span></span></label>
+  </section>
+
+  <section class="panel" data-step="2" hidden>
+    <h2>How should selected capabilities behave?</h2>
+    <p class="hint">These are project-level policies. The concrete provider can be selected here as a placeholder.</p>
+    <div id="policyFields"></div>
+  </section>
+
+  <section class="panel" data-step="3" hidden>
+    <h2>Review effective configuration</h2>
+    <p class="hint">This is a preview of the configuration the harness could save as YAML.</p>
+    <pre id="review"></pre>
+  </section>
+
+  <div class="actions">
+    <button id="back" class="secondary" disabled>Back</button>
+    <div class="actions-right"><button id="next">Next</button><button id="finish" hidden>Save draft</button></div>
+  </div>
+
+  <script src="sdlc-capability-wizard.js"></script>
+</body>
+</html>
